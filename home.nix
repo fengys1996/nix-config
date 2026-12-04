@@ -236,6 +236,7 @@ in {
     wl-clipboard
     nerd-fonts.monaspace
     nerd-fonts.intone-mono
+    nerd-fonts.blex-mono
     source-code-pro
     lxgw-wenkai
     docker-compose
