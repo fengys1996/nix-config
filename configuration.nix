@@ -109,6 +109,12 @@
     LC_TIME = "en_US.UTF-8";
   };
   
+  fonts.fontconfig.defaultFonts = {
+    sansSerif = [ "LXGW WenKai" ];
+    serif = [ "LXGW WenKai" ];
+    monospace = [ "LXGW WenKai Mono" ];
+  };
+
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
