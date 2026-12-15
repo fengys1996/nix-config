@@ -67,11 +67,16 @@
     force = true;
   };
 
+  home.file.".pi/agent/keybindings.json" = {
+    source = ./dot/pi/keybindings.json;
+    force = true;
+  };
+
   wayland.windowManager.sway.enable = true;
   xdg.configFile."sway".source = ./dot/sway;
   xdg.configFile."waybar".source = ./dot/waybar;
 
-  xdg.configFile."fontconfig/fonts.conf".source = ./dot/linuxfont/fonts.conf;
+  # xdg.configFile."fontconfig/fonts.conf".source = ./dot/linuxfont/fonts.conf;
 
   xdg.configFile."fcitx5/conf/classicui.conf".text = ''
     Font="LXGW WenKai Mono 14"

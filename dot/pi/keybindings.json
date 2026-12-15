@@ -1,0 +1,7 @@
+{
+    "tui.altScreen.bottom": "ctrl+g",
+    "tui.altScreen.top": "ctrl+shift+g",
+    "tui.altScreen.lineUp": "ctrl+k",
+    "tui.altScreen.lineDown": "ctrl+j",
+    "app.editor.external": "ctrl+e"
+}
