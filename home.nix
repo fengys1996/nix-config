@@ -53,6 +53,9 @@
     force = true;
   };
 
+  home.file.".pi/agent/extensions/pi-permission-system/config.json".source =
+    ./dot/pi/permissions.json;
+
   home.file.".pi/agent/keybindings.json" = {
     source = ./dot/pi/keybindings.json;
     force = true;
@@ -133,6 +136,7 @@
   xdg.dataFile."applications/orbit.desktop".source = ./dot/applications/orbit.desktop;
 
   xdg.configFile."foot".source = ./dot/foot;
+  xdg.configFile."kitty".source = ./dot/kitty;
 
   programs.yazi = {
     enable = true;
@@ -267,5 +271,6 @@
     neomutt
     chromium
     bubblewrap
+    kitty
   ];
 }

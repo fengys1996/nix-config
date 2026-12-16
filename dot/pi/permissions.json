@@ -1,0 +1,45 @@
+{
+  "permission": {
+    "*": "ask",
+    "read": "allow",
+    "write": "allow",
+    "edit": "allow",
+    "bash": {
+      "*": "ask",
+      "git status": "allow",
+      "git status *": "allow",
+      "git diff": "allow",
+      "git diff *": "allow",
+      "which *": "allow",
+      "rg *": "allow",
+      "ls": "allow",
+      "ls *": "allow",
+      "pwd": "allow"
+    },
+    "external_directory": {
+      "*": "ask",
+      "/home/fys/projects": "allow",
+      "/home/fys/projects/*": "allow",
+      "/home/fys/workspace": "allow",
+      "/home/fys/workspace/*": "allow"
+    },
+    "path_write": {
+      "*": "allow",
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.envrc": "ask",
+      "~/.ssh": "ask",
+      "~/.ssh/*": "ask",
+      "~/.pi/agent/auth.json": "ask"
+    },
+    "path_read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.envrc": "deny",
+      "~/.ssh": "deny",
+      "~/.ssh/*": "deny",
+      "~/.pi/agent/auth.json": "deny"
+    }
+  }
+}
