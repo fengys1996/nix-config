@@ -13,6 +13,8 @@
     homeManagerModules.default = { lib, ... }:
       let
         enabled = [
+          "software-design"
+
           "rust-best-practices"
           "rust-review"
           "rust-port"
@@ -44,8 +46,12 @@
           "lark-workflow-standup-report"
         ];
 
-        available = lib.attrsets.unionOfDisjoint (skillsFrom beautiful-rust) (skillsFrom lark-skills);
+        available = lib.attrsets.unionOfDisjoint upstreamSkills {
+          software-design = ./software-design;
+        };
         unknownSkills = lib.filter (name: !(builtins.hasAttr name available)) enabled;
+
+        upstreamSkills = lib.attrsets.unionOfDisjoint (skillsFrom beautiful-rust) (skillsFrom lark-skills);
 
         skillsFrom = source:
           let
