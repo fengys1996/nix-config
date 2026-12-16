@@ -2,8 +2,7 @@
 
 {
   imports = [
-    ./modules/plannotator.nix
-    ./modules/lark-cli.nix
+    inputs.agent-skills.homeManagerModules.default
     # TODO: auto install rad
     # TODO: add rad.toml config
     ./services/rad.nix
@@ -24,19 +23,6 @@
   home.homeDirectory = "/home/fys";
   home.stateVersion = "25.05";
 
-  # Install Plannotator and link its four core skills into ~/.agents/skills/
-  # for Codex, OpenCode, and Pi.
-  # Nix manages both the binary and skills; the version is set in pkgs/plannotator.nix.
-  programs.plannotator.enable = true;
-
-  programs.lark-cli = {
-    enable = true;
-    skills = {
-      enable = true;
-      autoUpdate.enable = true;
-    };
-  };
-  
   home.activation.bootstrapNvimConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
     set -e
     nvim_dir="${config.home.homeDirectory}/.config/nvim"
@@ -260,6 +246,7 @@
     (feishu.override {
       commandLineArgs = "--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3";
     })
+    lark-cli
     codex
     opencode
     pi-coding-agent

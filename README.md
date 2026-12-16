@@ -9,9 +9,7 @@ hostname `nixos`.
 - `configuration.nix`: system-level NixOS configuration
 - `home.nix`: Home Manager user configuration
 - `hardware-configuration.nix`: generated hardware configuration
-- `modules/`: Home Manager modules for Plannotator and Lark CLI
-- `pkgs/`: custom Nix packages
-- `scripts/`: maintenance scripts
+- `skills/flake.nix`: shared agent skills and their upstream sources
 - `services/`: Home Manager user service definitions
 - `dot/`: managed dotfiles and desktop assets
 
@@ -27,6 +25,16 @@ Update flake inputs:
 
 ```sh
 nix flake update
+```
+
+Edit the `enabled` list in `skills/flake.nix` and rebuild to enable or disable
+shared skills. This does not require a lock file update.
+
+Update either skill source from the repository root without updating system inputs:
+
+```sh
+nix flake update agent-skills/beautiful-rust
+nix flake update agent-skills/lark-skills
 ```
 
 Check the configuration without switching:
