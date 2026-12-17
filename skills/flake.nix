@@ -12,39 +12,8 @@
   outputs = { beautiful-rust, lark-skills, ... }: {
     homeManagerModules.default = { lib, ... }:
       let
-        enabled = [
-          "software-design"
-
-          "rust-best-practices"
-          "rust-review"
-          "rust-port"
-
-          "lark-approval"
-          "lark-apps"
-          "lark-attendance"
-          "lark-base"
-          "lark-calendar"
-          "lark-contact"
-          "lark-doc"
-          "lark-drive"
-          "lark-event"
-          "lark-im"
-          "lark-mail"
-          "lark-markdown"
-          "lark-meeting"
-          "lark-note"
-          "lark-okr"
-          "lark-openapi-explorer"
-          "lark-shared"
-          "lark-sheets"
-          "lark-skill-maker"
-          "lark-slides"
-          "lark-task"
-          "lark-whiteboard"
-          "lark-wiki"
-          "lark-workflow-meeting-summary"
-          "lark-workflow-standup-report"
-        ];
+        groups = builtins.fromJSON (builtins.readFile ./enabled.json);
+        enabled = lib.concatLists (builtins.attrValues groups);
 
         available = lib.attrsets.unionOfDisjoint upstreamSkills {
           software-design = ./software-design;

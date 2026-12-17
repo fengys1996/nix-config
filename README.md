@@ -27,8 +27,19 @@ Update flake inputs:
 nix flake update
 ```
 
-Edit the `enabled` list in `skills/flake.nix` and rebuild to enable or disable
-shared skills. This does not require a lock file update.
+Edit `skills/enabled.json` to select skills by source. Rebuild on NixOS to
+apply the selection. Changing the selection does not require a lock file update.
+
+On macOS or Arch Linux, install Node.js with npm, Git and jq, then run
+
+```sh
+./skills/update.sh
+```
+
+Rerun after pulling changes to install or refresh the selected skills in
+`~/.agents/skills/`. The script uses `npx skills add --global --agent universal`
+with the Git revisions in `flake.lock` and the local skills in this checkout.
+It replaces same-name skills and leaves deselected skills installed.
 
 Update either skill source from the repository root without updating system inputs:
 
