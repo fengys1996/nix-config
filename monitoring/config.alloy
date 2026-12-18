@@ -1,0 +1,27 @@
+prometheus.exporter.unix "host" { }
+
+prometheus.scrape "host" {
+	targets         = discovery.relabel.host.output
+	scrape_interval = "15s"
+	forward_to      = [prometheus.remote_write.greptime.receiver]
+}
+
+discovery.relabel "host" {
+	targets = prometheus.exporter.unix.host.targets
+
+	rule {
+		target_label = "instance"
+		replacement  = constants.hostname
+	}
+
+	rule {
+		target_label = "job"
+		replacement  = "node"
+	}
+}
+
+prometheus.remote_write "greptime" {
+	endpoint {
+		url = "http://192.168.2.1:4000/v1/prometheus/write?db=monitoring"
+	}
+}

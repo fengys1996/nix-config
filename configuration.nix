@@ -78,11 +78,18 @@
   };
   
   services.prometheus.exporters.node = {
-    enable = true;
+    enable = false;
     port = 9100;
     openFirewall = true;
   };
   
+  services.alloy = {
+    enable = true;
+    extraFlags = [ "--disable-reporting" ];
+  };
+
+  environment.etc."alloy/config.alloy".source = ./monitoring/config.alloy;
+
   # If you want to run binaries from another platform, please install:
   # ```
   # docker run --privileged --rm tonistiigi/binfmt --install all
