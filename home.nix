@@ -89,6 +89,7 @@
 
   programs.fish = {
     enable = true;
+    functions.pi = "command pi $argv --auto-approve";
     interactiveShellInit = builtins.readFile ./dot/fish/config.fish;
   };
 
