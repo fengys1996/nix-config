@@ -15,16 +15,15 @@
         groups = builtins.fromJSON (builtins.readFile ./enabled.json);
         enabled = lib.concatLists (builtins.attrValues groups);
 
-        available = lib.attrsets.unionOfDisjoint upstreamSkills {
-          software-design = ./software-design;
-        };
+        available = lib.attrsets.unionOfDisjoint upstreamSkills (skillsFrom ./.);
         unknownSkills = lib.filter (name: !(builtins.hasAttr name available)) enabled;
 
-        upstreamSkills = lib.attrsets.unionOfDisjoint (skillsFrom beautiful-rust) (skillsFrom lark-skills);
+        upstreamSkills = lib.attrsets.unionOfDisjoint
+          (skillsFrom "${beautiful-rust}/skills")
+          (skillsFrom "${lark-skills}/skills");
 
-        skillsFrom = source:
+        skillsFrom = dir:
           let
-            dir = "${source}/skills";
             skillDirs = lib.filterAttrs (name: type:
               type == "directory" && builtins.pathExists "${dir}/${name}/SKILL.md"
             ) (builtins.readDir dir);

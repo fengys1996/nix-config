@@ -1,5 +1,7 @@
 {
   "local": [
+    "code-review",
+    "greptimedb-sqlness",
     "software-design"
   ],
   "beautiful-rust": [
