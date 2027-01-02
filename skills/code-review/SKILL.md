@@ -53,6 +53,8 @@ details that the alternative would replace.
   Check boundary conditions and key invariants.
 - Interfaces and resources: Does the code honor existing contracts? Are resources released and
   state left consistent on failure, cancellation, and concurrent execution?
+- Compatibility: Check changes to public APIs, configuration, stored data, protocols, observable
+  behavior, and upgrade and rollback guarantees.
 - Performance and security: Where relevant, check hot paths, benchmark comparability, input
   validation, and permission boundaries.
 - Tests: Do they cover key state transitions and failure paths? Would they catch a broken
@@ -69,9 +71,13 @@ recommending removal or simplification.
 Try to disprove each finding before reporting it. Check whether actual call paths, upstream
 validation, existing constraints, or design contracts rule out the failure.
 
-For each defect, identify the code location, trigger, and concrete consequence. Raise unresolved
-points as questions only if they affect the verdict. Omit unsupported speculation. Distinguish
-issues introduced or worsened by this change from unrelated pre-existing issues.
+For each defect, identify the code location, trigger, and concrete consequence. Distinguish issues
+introduced or worsened by this change from unrelated pre-existing issues. Investigate uncertainties
+before asking for human input. Omit unsupported speculation.
+
+An author's acknowledgment establishes intent, not approval. Check known risks against existing
+contracts, compatibility policies, and approved designs. Report contract violations as defects
+unless an approved exception applies.
 
 ### Keep verification costs low
 
@@ -103,7 +109,15 @@ draft under its finding rather than repeating the drafts at the end.
 ### Verdict
 
 State whether you recommend merging, whether the design direction is sound, and why. If you found
-no issues, say so directly.
+no issues, say so directly. Independently of the merge recommendation, always state whether
+additional human review is needed. If none is needed, say so explicitly.
+
+### Human review
+
+List only decisions or uncertainties that require human judgment, such as unclear requirements,
+undocumented constraints, or critical behavior you could not verify. For each, explain what needs
+to be decided, why the evidence is insufficient, and where to look in the code. Distinguish open
+questions from confirmed defects.
 
 ### Change overview
 
@@ -122,6 +136,13 @@ the core logic. Say what to look for at each stop and how it connects to the nex
 Explain the key trade-offs in light of actual requirements. Do the benefits justify the added
 complexity? If a better approach exists, compare its strengths and weaknesses with the current one.
 
+### Known risks and compatibility
+
+Report material compatibility changes, limitations, and operational risks even if the PR description
+already mentions them or the design explicitly accepts them. Explain who is affected, what changes
+for them, and any available mitigations or migration paths. Distinguish intentional trade-offs from
+regressions and cite relevant approvals or design decisions where available.
+
 ### Blocking issues
 
 Give each issue a short title, location (`path:line`), trigger, concrete impact, and suggested fix.
@@ -129,11 +150,6 @@ Give each issue a short title, location (`path:line`), trigger, concrete impact,
 ### Non-blocking suggestions
 
 Cite the code, describe the improvement, and explain its benefit. Omit personal preferences.
-
-### Open questions
-
-List uncertainties and missing information that affect the verdict. Do not present unverified
-assumptions as defects.
 
 ### Verification
 
@@ -157,7 +173,8 @@ Follow the project's commenting conventions. Otherwise, use these prefixes:
 Do not block a merge over personal preferences or look for nits to fill a review.
 
 Anchor inline comments to relevant changed lines. Put cross-file design concerns in the review
-body. Avoid repeating existing feedback and group similar findings where practical.
+body. Avoid repeating existing feedback and group similar findings where practical. Keep documented
+risks in the report, but comment on them only if you have new evidence, a concern, or a question.
 
 Check the PR revision before creating or submitting a review. If it has changed, verify that each
 finding still applies and its line anchor is correct. Do not post stale comments. Ask the user to
