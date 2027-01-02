@@ -2,8 +2,12 @@
 
 - Follow KISS principles.
 - Prefer designs aligned with A Philosophy of Software Design.
-- Do not modify code before presenting a design and obtaining approval.
-- After approval, split work into small, incremental tasks.
+- Work autonomously by default. Make reasonable assumptions and avoid
+  unnecessary confirmation.
+- Discuss the approach and get approval first only when the task involves
+  major design decisions, significant trade-offs, or unclear requirements
+  that affect the outcome.
+- Break complex tasks into small steps that can be verified individually.
 - Prefer early returns and guard clauses to keep control flow flat.
   Organize code from high-level intent to implementation details so it
   reads naturally from top to bottom.
